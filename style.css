@@ -613,7 +613,7 @@ header.scrolled { background: rgba(7,9,15,.88); }
 /* Two-column contact area: Book a Meeting left, links right */
 .contact-split {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1fr 1.2fr;
   grid-template-areas:
     "book links"
     "book social"
@@ -628,6 +628,7 @@ header.scrolled { background: rgba(7,9,15,.88); }
 .contact-split > .contact-grid { grid-area: links; margin: 0 0 20px; max-width: none; }
 .contact-split > .socials-row { grid-area: social; justify-content: flex-start; margin: 0 0 24px; }
 .contact-split > .btn-glow { grid-area: cv; justify-self: start; }
+.contact-split .c-value { word-break: normal; }
 
 .booking-mini {
   padding: 22px 24px;
