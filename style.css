@@ -367,6 +367,30 @@ header.scrolled { background: rgba(7,9,15,.88); }
 
 .xp-left { display: flex; align-items: center; gap: 20px; }
 
+/* Grouped roles at one company */
+.xp-group { grid-template-columns: 1fr; align-items: start; }
+.xp-group .xp-left { align-items: flex-start; width: 100%; }
+.xp-group-body { flex: 1; }
+.xp-company-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-2);
+  letter-spacing: .02em;
+  margin-bottom: 4px;
+}
+.xp-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.xp-sub:first-of-type { border-top: none; }
+.xp-sub .xp-role { margin-bottom: 0; }
+.xp-sub .xp-period { white-space: nowrap; }
+
 .xp-dot {
   width: 10px; height: 10px;
   border-radius: 50%;
