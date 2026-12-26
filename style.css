@@ -610,28 +610,22 @@ header.scrolled { background: rgba(7,9,15,.88); }
 /* =====================================================================
    Booking
    ===================================================================== */
-/* Two-column contact area: Book a Meeting left, links right */
+/* Contact stack: links, socials, CV, then full-width Book a Meeting below */
 .contact-split {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  grid-template-areas:
-    "book links"
-    "book social"
-    "book cv";
-  gap: 0 32px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   max-width: 1000px;
   margin: 0 auto;
-  text-align: left;
 }
-.contact-split > .booking-mini { grid-area: book; margin: 0; max-width: none; }
-.contact-split > .contact-grid { grid-area: links; margin: 0 0 20px; max-width: none; }
-.contact-split > .socials-row { grid-area: social; justify-content: flex-start; margin: 0 0 24px; }
-.contact-split > .btn-glow { grid-area: cv; justify-self: start; }
-.contact-split .c-value { word-break: normal; }
+.contact-split > .contact-grid { width: 100%; max-width: 600px; margin: 0 auto 24px; }
+.contact-split > .socials-row { margin: 0 0 24px; }
+.contact-split > .btn-glow { margin: 28px 0 56px; }
 
 .booking-mini {
-  padding: 22px 24px;
+  width: 100%;
+  max-width: 1000px;
+  padding: 24px;
   text-align: left;
   cursor: default;
 }
@@ -668,26 +662,15 @@ header.scrolled { background: rgba(7,9,15,.88); }
 .booking-frame iframe {
   display: block;
   width: 100%;
-  height: 460px;
+  height: min(760px, 85vh);
+  min-height: 560px;
   border-radius: var(--radius-sm);
 }
 
 @media (max-width: 768px) {
   .booking-mini { padding: 18px; }
-  .booking-frame iframe { height: 420px; }
-  .contact-split {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "links"
-      "social"
-      "book"
-      "cv";
-    gap: 0;
-  }
-  .contact-split > .contact-grid { margin: 0 0 16px; }
-  .contact-split > .socials-row { justify-content: center; }
-  .contact-split > .booking-mini { margin-top: 8px; }
-  .contact-split > .btn-glow { justify-self: center; margin-top: 16px; }
+  .booking-mini-head { flex-direction: column; align-items: flex-start; }
+  .booking-frame iframe { min-height: 520px; }
 }
 
 /* =====================================================================
