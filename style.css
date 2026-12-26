@@ -610,30 +610,37 @@ header.scrolled { background: rgba(7,9,15,.88); }
 /* =====================================================================
    Booking
    ===================================================================== */
-.booking-card {
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+.booking-mini {
+  max-width: 640px;
+  margin: 40px auto 0;
+  padding: 22px 24px;
+  text-align: left;
   cursor: default;
 }
-.booking-card:hover {
+.booking-mini:hover {
   transform: none;
   box-shadow: none;
 }
 
-.booking-head {
+.booking-mini-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
   flex-wrap: wrap;
+  margin-bottom: 16px;
 }
-.booking-sub {
-  font-size: 0.95rem;
+.booking-mini h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.booking-mini p {
+  font-size: 0.8rem;
   color: var(--text-2);
-  max-width: 520px;
 }
+.booking-mini .btn-glow { padding: 10px 20px; font-size: 0.8rem; }
 
 .booking-frame {
   border-radius: var(--radius-sm);
@@ -643,14 +650,13 @@ header.scrolled { background: rgba(7,9,15,.88); }
 .booking-frame iframe {
   display: block;
   width: 100%;
-  height: 640px;
+  height: 460px;
   border-radius: var(--radius-sm);
 }
 
 @media (max-width: 768px) {
-  .booking-card { padding: 24px; }
-  .booking-head { flex-direction: column; align-items: flex-start; }
-  .booking-frame iframe { height: 560px; }
+  .booking-mini { padding: 18px; }
+  .booking-frame iframe { height: 420px; }
 }
 
 /* =====================================================================
