@@ -610,9 +610,26 @@ header.scrolled { background: rgba(7,9,15,.88); }
 /* =====================================================================
    Booking
    ===================================================================== */
+/* Two-column contact area: Book a Meeting left, links right */
+.contact-split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-areas:
+    "book links"
+    "book social"
+    "book cv";
+  gap: 0 32px;
+  align-items: start;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+.contact-split > .booking-mini { grid-area: book; margin: 0; max-width: none; }
+.contact-split > .contact-grid { grid-area: links; margin: 0 0 20px; max-width: none; }
+.contact-split > .socials-row { grid-area: social; justify-content: flex-start; margin: 0 0 24px; }
+.contact-split > .btn-glow { grid-area: cv; justify-self: start; }
+
 .booking-mini {
-  max-width: 640px;
-  margin: 40px auto 0;
   padding: 22px 24px;
   text-align: left;
   cursor: default;
@@ -657,6 +674,19 @@ header.scrolled { background: rgba(7,9,15,.88); }
 @media (max-width: 768px) {
   .booking-mini { padding: 18px; }
   .booking-frame iframe { height: 420px; }
+  .contact-split {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "links"
+      "social"
+      "book"
+      "cv";
+    gap: 0;
+  }
+  .contact-split > .contact-grid { margin: 0 0 16px; }
+  .contact-split > .socials-row { justify-content: center; }
+  .contact-split > .booking-mini { margin-top: 8px; }
+  .contact-split > .btn-glow { justify-self: center; margin-top: 16px; }
 }
 
 /* =====================================================================
